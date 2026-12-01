@@ -1,6 +1,5 @@
 import DrawerNavigator from '@/navigation/DrawerNavigator';
 import { NavigationContainer } from '@react-navigation/native';
-import { registerRootComponent } from 'expo';
 
 const App = () => (
   <NavigationContainer>
@@ -8,4 +7,5 @@ const App = () => (
   </NavigationContainer>
 );
 
-registerRootComponent(App);
+export default App;
+//registerRootComponent(App);

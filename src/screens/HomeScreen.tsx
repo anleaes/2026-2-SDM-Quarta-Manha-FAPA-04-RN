@@ -1,6 +1,6 @@
 import { DrawerScreenProps } from '@react-navigation/drawer';
 import { Text, View } from 'react-native';
-import { DrawerParamList } from '../src/navigation/DrawerNavigator';
+import { DrawerParamList } from '../navigation/DrawerNavigator';
 
 type Props = DrawerScreenProps<DrawerParamList, 'Home'>;
 

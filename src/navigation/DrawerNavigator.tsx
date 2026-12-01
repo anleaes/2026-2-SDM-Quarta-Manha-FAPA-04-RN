@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { createDrawerNavigator } from '@react-navigation/drawer';
-import HomeScreen from '../../screens/HomeScreen';
 import CustomDrawerContent from '../components/CustomDrawerContent';
+import HomeScreen from '../screens/HomeScreen';
 
 export type DrawerParamList = {
   Home: undefined;
