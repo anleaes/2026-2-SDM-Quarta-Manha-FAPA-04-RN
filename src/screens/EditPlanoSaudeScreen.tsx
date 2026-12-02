@@ -10,16 +10,14 @@ type Props = DrawerScreenProps<DrawerParamList, 'EditPlanoSaude'>;
 const EditPlanoSaudeScreen = ({ route, navigation }: Props) => {
   const { plano_saude } = route.params;
   const [nome, setNome] = useState(plano_saude.nome);
-  const [codigoAns, setCodigoAns] = useState(plano_saude.codigo_ans);
-  const [cobertura, setCobertura] = useState(plano_saude.cobertura);
+  const [numero, setNumero] = useState(plano_saude.numero);
   const [telefone, setTelefone] = useState(plano_saude.telefone);
   const [status, setStatus] = useState(plano_saude.status);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     setNome(plano_saude.nome);
-    setCodigoAns(plano_saude.codigo_ans);
-    setCobertura(plano_saude.cobertura);
+    setNumero(plano_saude.numero);
     setTelefone(plano_saude.telefone);
     setStatus(plano_saude.status);
   }, [plano_saude]);
@@ -34,8 +32,7 @@ const EditPlanoSaudeScreen = ({ route, navigation }: Props) => {
           ? {
               id: plano_saude.id,
               nome,
-              codigo_ans: codigoAns,
-              cobertura,
+              numero,
               telefone,
               status,
             }
@@ -54,10 +51,8 @@ const EditPlanoSaudeScreen = ({ route, navigation }: Props) => {
     <View style={styles.container}>
       <Text style={styles.label}>Nome</Text>
       <TextInput value={nome} onChangeText={setNome} style={styles.input} />
-      <Text style={styles.label}>Código ANS</Text>
-      <TextInput value={codigoAns} onChangeText={setCodigoAns} style={styles.input} />
-      <Text style={styles.label}>Cobertura</Text>
-      <TextInput value={cobertura} onChangeText={setCobertura} style={styles.input} />
+      <Text style={styles.label}>Numero</Text>
+      <TextInput value={numero} onChangeText={setNumero} style={styles.input} />
       <Text style={styles.label}>Telefone</Text>
       <TextInput value={telefone} onChangeText={setTelefone} style={styles.input} />
       <Text style={styles.label}>Status</Text>

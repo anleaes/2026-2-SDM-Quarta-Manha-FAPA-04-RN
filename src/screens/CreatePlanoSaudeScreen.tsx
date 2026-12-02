@@ -10,8 +10,7 @@ type Props = DrawerScreenProps<DrawerParamList, 'CreatePlanoSaude'>;
 
 const CreatePlanoSaudeScreen = ({ navigation }: Props) => {
   const [nome, setNome] = useState('');
-  const [codigoAns, setCodigoAns] = useState('');
-  const [cobertura, setCobertura] = useState('');
+  const [numero, setNumero] = useState('');
   const [telefone, setTelefone] = useState('');
   const [status, setStatus] = useState('');
   const [saving, setSaving] = useState(false);
@@ -19,8 +18,7 @@ const CreatePlanoSaudeScreen = ({ navigation }: Props) => {
   useFocusEffect(
     useCallback(() => {
       setNome('');
-      setCodigoAns('');
-      setCobertura('');
+      setNumero('');
       setTelefone('');
       setStatus('');
     }, [])
@@ -34,8 +32,7 @@ const CreatePlanoSaudeScreen = ({ navigation }: Props) => {
       const novoItem: Plano_saude = {
         id: Date.now(),
         nome,
-        codigo_ans: codigoAns,
-        cobertura,
+        numero,
         telefone,
         status,
       };
@@ -53,10 +50,8 @@ const CreatePlanoSaudeScreen = ({ navigation }: Props) => {
       <Text style={styles.title}>Novo Plano de saúde</Text>
       <Text style={styles.label}>Nome</Text>
       <TextInput value={nome} onChangeText={setNome} style={styles.input} />
-      <Text style={styles.label}>Código ANS</Text>
-      <TextInput value={codigoAns} onChangeText={setCodigoAns} style={styles.input} />
-      <Text style={styles.label}>Cobertura</Text>
-      <TextInput value={cobertura} onChangeText={setCobertura} style={styles.input} />
+      <Text style={styles.label}>Numero</Text>
+      <TextInput value={numero} onChangeText={setNumero} style={styles.input} />
       <Text style={styles.label}>Telefone</Text>
       <TextInput value={telefone} onChangeText={setTelefone} style={styles.input} />
       <Text style={styles.label}>Status</Text>
