@@ -29,7 +29,6 @@ const CreateDiagnosticoScreen = ({ navigation }: Props) => {
   const [consulta, setConsulta] = useState('');
   const [consultasDisponiveis, setConsultasDisponiveis] = useState<Consulta[]>([]);
   const [descricao, setDescricao] = useState('');
-  const [cid, setCid] = useState('');
   const [observacoes, setObservacoes] = useState('');
   const [saving, setSaving] = useState(false);
 
@@ -55,7 +54,6 @@ const CreateDiagnosticoScreen = ({ navigation }: Props) => {
       setProfissionalSaude('');
       setConsulta('');
       setDescricao('');
-      setCid('');
       setObservacoes('');
       loadRelacoes();
     }, [])
@@ -81,7 +79,6 @@ const CreateDiagnosticoScreen = ({ navigation }: Props) => {
         profissional_saude: profissionalSaude,
         consulta,
         descricao,
-        cid,
         observacoes,
       };
       await AsyncStorage.setItem(DIAGNOSTICOS_STORAGE_KEY, JSON.stringify([...current, novoItem]));
@@ -175,9 +172,6 @@ const CreateDiagnosticoScreen = ({ navigation }: Props) => {
 
       <Text style={styles.label}>Descrição</Text>
       <TextInput value={descricao} onChangeText={setDescricao} style={styles.input} />
-
-      <Text style={styles.label}>CID</Text>
-      <TextInput value={cid} onChangeText={setCid} style={styles.input} />
 
       <Text style={styles.label}>Observações</Text>
       <TextInput

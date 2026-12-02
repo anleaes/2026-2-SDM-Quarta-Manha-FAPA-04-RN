@@ -30,7 +30,6 @@ const EditDiagnosticoScreen = ({ route, navigation }: Props) => {
   const [consulta, setConsulta] = useState(diagnostico.consulta);
   const [consultasDisponiveis, setConsultasDisponiveis] = useState<Consulta[]>([]);
   const [descricao, setDescricao] = useState(diagnostico.descricao);
-  const [cid, setCid] = useState(diagnostico.cid);
   const [observacoes, setObservacoes] = useState(diagnostico.observacoes);
   const [saving, setSaving] = useState(false);
 
@@ -40,7 +39,6 @@ const EditDiagnosticoScreen = ({ route, navigation }: Props) => {
     setProfissionalSaude(diagnostico.profissional_saude);
     setConsulta(diagnostico.consulta);
     setDescricao(diagnostico.descricao);
-    setCid(diagnostico.cid);
     setObservacoes(diagnostico.observacoes);
   }, [diagnostico]);
 
@@ -87,7 +85,6 @@ const EditDiagnosticoScreen = ({ route, navigation }: Props) => {
               profissional_saude: profissionalSaude,
               consulta,
               descricao,
-              cid,
               observacoes,
             }
           : item
@@ -183,9 +180,6 @@ const EditDiagnosticoScreen = ({ route, navigation }: Props) => {
 
       <Text style={styles.label}>Descrição</Text>
       <TextInput value={descricao} onChangeText={setDescricao} style={styles.input} />
-
-      <Text style={styles.label}>CID</Text>
-      <TextInput value={cid} onChangeText={setCid} style={styles.input} />
 
       <Text style={styles.label}>Observações</Text>
       <TextInput

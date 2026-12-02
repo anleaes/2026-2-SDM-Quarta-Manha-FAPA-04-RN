@@ -15,7 +15,6 @@ export type Diagnostico = {
   profissional_saude: string;
   consulta: string;
   descricao: string;
-  cid: string;
   observacoes: string;
 };
 
@@ -61,7 +60,6 @@ const DiagnosticosScreen = ({ navigation }: Props) => {
       <Text style={styles.description}>Profissional de saude:{item.profissional_saude}</Text>
       <Text style={styles.description}>consulta:{item.consulta}</Text>
       <Text style={styles.description}>descricao:{item.descricao}</Text>
-      <Text style={styles.description}>cid:{item.cid}</Text>
       <Text style={styles.description}>observacoes:{item.observacoes}</Text>
       <View style={styles.row}>
         <TouchableOpacity
