@@ -35,6 +35,10 @@ import ConsultasScreen from '../screens/ConsultasScreen';
 import CreateConsultaScreen from '../screens/CreateConsultaScreen';
 import EditConsultaScreen from '../screens/EditConsultaScreen';
 
+import CreateProntuarioScreen from '../screens/CreateProntuarioScreen';
+import EditProntuarioScreen from '../screens/EditProntuarioScreen';
+import ProntuariosScreen, { Prontuario } from '../screens/ProntuariosScreen';
+
 export type DrawerParamList = {
   Home: undefined;
   Especialidades: undefined;
@@ -61,6 +65,9 @@ export type DrawerParamList = {
   Consultas: undefined;
   CreateConsulta: undefined;
   EditConsulta: { consulta: any };
+  Prontuarios: undefined;
+  CreateProntuario: undefined;
+  EditProntuario: { prontuario: Prontuario };
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -234,6 +241,25 @@ const DrawerNavigator = () => {
         name="EditConsulta"
         component={EditConsultaScreen}
         options={{ drawerItemStyle: { display: 'none' }, title: 'Editar consulta' }}
+      />
+
+      <Drawer.Screen
+        name="Prontuarios"
+        component={ProntuariosScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="document-text-outline" size={size} color={color} />,
+          title: 'Prontuários',
+        }}
+      />
+      <Drawer.Screen
+        name="CreateProntuario"
+        component={CreateProntuarioScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Novo prontuário' }}
+      />
+      <Drawer.Screen
+        name="EditProntuario"
+        component={EditProntuarioScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Editar prontuário' }}
       />
     </Drawer.Navigator>
 
