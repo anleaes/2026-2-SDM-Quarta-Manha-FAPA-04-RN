@@ -31,6 +31,10 @@ import AgendamentosScreen from '../screens/AgendamentosScreen';
 import CreateAgendamentoScreen from '../screens/CreateAgendamentoScreen';
 import EditAgendamentoScreen from '../screens/EditAgendamentoScreen';
 
+import ConsultasScreen from '../screens/ConsultasScreen';
+import CreateConsultaScreen from '../screens/CreateConsultaScreen';
+import EditConsultaScreen from '../screens/EditConsultaScreen';
+
 export type DrawerParamList = {
   Home: undefined;
   Especialidades: undefined;
@@ -54,6 +58,9 @@ export type DrawerParamList = {
   Agendamentos: undefined;
   CreateAgendamento: undefined;
   EditAgendamento: { agendamento: any };
+  Consultas: undefined;
+  CreateConsulta: undefined;
+  EditConsulta: { consulta: any };
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -210,6 +217,24 @@ const DrawerNavigator = () => {
         component={EditAgendamentoScreen}
         options={{ drawerItemStyle: { display: 'none' }, title: 'Editar agendamento' }}
 />
+      <Drawer.Screen
+        name="Consultas"
+        component={ConsultasScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="clipboard-outline" size={size} color={color} />,
+          title: 'Consultas',
+        }}
+      />
+      <Drawer.Screen
+        name="CreateConsulta"
+        component={CreateConsultaScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Nova consulta' }}
+      />
+      <Drawer.Screen
+        name="EditConsulta"
+        component={EditConsultaScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Editar consulta' }}
+      />
     </Drawer.Navigator>
 
 
