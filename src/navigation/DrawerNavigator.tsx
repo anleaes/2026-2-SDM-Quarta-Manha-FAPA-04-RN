@@ -4,6 +4,9 @@ import RecepcionistasScreen, { Recepcionista } from '@/screens/RecepcionistasScr
 import { Ionicons } from '@expo/vector-icons';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import CustomDrawerContent from '../components/CustomDrawerContent';
+import CreateEspecialidadeScreen from '../screens/CreateEspecialidadeScreen';
+import EditEspecialidadeScreen from '../screens/EditEspecialidadeScreen';
+import EspecialidadesScreen, { Especialidade } from '../screens/EspecialidadesScreen';
 import HomeScreen from '../screens/HomeScreen';
 
 export type DrawerParamList = {
@@ -11,6 +14,9 @@ export type DrawerParamList = {
   Recepcionistas: undefined;
   CreateRecepcionista: undefined;
   EditRecepcionista: { recepcionista: Recepcionista };
+  Especialidades: undefined;
+  CreateEspecialidade: undefined;
+  EditEspecialidade: { especialidade: Especialidade };
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -54,6 +60,24 @@ const DrawerNavigator = () => {
         name="EditRecepcionista"
         component={EditRecepcionistaScreen}
         options={{ drawerItemStyle: { display: 'none' }, title: 'Editar recepcionista' }}
+      />
+      <Drawer.Screen
+        name="Especialidades"
+        component={EspecialidadesScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="medkit-outline" size={size} color={color} />,
+          title: 'Especialidades',
+        }}
+      />
+      <Drawer.Screen
+        name="CreateEspecialidade"
+        component={CreateEspecialidadeScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Nova especialidade' }}
+      />
+      <Drawer.Screen
+        name="EditEspecialidade"
+        component={EditEspecialidadeScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Editar especialidade' }}
       />
 
     </Drawer.Navigator>  
