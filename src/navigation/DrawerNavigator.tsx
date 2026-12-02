@@ -5,9 +5,12 @@ import { Ionicons } from '@expo/vector-icons';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import CustomDrawerContent from '../components/CustomDrawerContent';
 import CreateEspecialidadeScreen from '../screens/CreateEspecialidadeScreen';
+import CreateProfissionalSaudeScreen from '../screens/CreateProfissionalSaudeScreen';
 import EditEspecialidadeScreen from '../screens/EditEspecialidadeScreen';
+import EditProfissionalSaudeScreen from '../screens/EditProfissionalSaudeScreen';
 import EspecialidadesScreen, { Especialidade } from '../screens/EspecialidadesScreen';
 import HomeScreen from '../screens/HomeScreen';
+import ProfissionaisSaudeScreen from '../screens/ProfissionaisSaudeScreen';
 
 export type DrawerParamList = {
   Home: undefined;
@@ -17,6 +20,9 @@ export type DrawerParamList = {
   Especialidades: undefined;
   CreateEspecialidade: undefined;
   EditEspecialidade: { especialidade: Especialidade };
+  ProfissionaisSaude: undefined;
+  CreateProfissionalSaude: undefined;
+  EditProfissionalSaude: { profissional_saude: any };
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -80,6 +86,26 @@ const DrawerNavigator = () => {
         options={{ drawerItemStyle: { display: 'none' }, title: 'Editar especialidade' }}
       />
 
+      <Drawer.Screen
+        name="ProfissionaisSaude"
+        component={ProfissionaisSaudeScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="person-outline" size={size} color={color} />,
+          title: 'Profissional de saude',
+        }}
+      />
+      <Drawer.Screen
+        name="CreateProfissionalSaude"
+        component={CreateProfissionalSaudeScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Novo Profissional de saude' }}
+      />
+      <Drawer.Screen
+        name="EditProfissionalSaude"
+        component={EditProfissionalSaudeScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Editar Profissional de saude' }}
+      />
+
+      
     </Drawer.Navigator>  
   );
 };
