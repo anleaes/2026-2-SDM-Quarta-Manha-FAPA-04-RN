@@ -1,28 +1,38 @@
-import CreateRecepcionistaScreen from '@/screens/CreateRecepcionistaScreen';
-import EditRecepcionistaScreen from '@/screens/EditRecepcionistaScreen';
-import RecepcionistasScreen, { Recepcionista } from '@/screens/RecepcionistasScreen';
 import { Ionicons } from '@expo/vector-icons';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import CustomDrawerContent from '../components/CustomDrawerContent';
-import CreateEspecialidadeScreen from '../screens/CreateEspecialidadeScreen';
-import CreateProfissionalSaudeScreen from '../screens/CreateProfissionalSaudeScreen';
-import EditEspecialidadeScreen from '../screens/EditEspecialidadeScreen';
-import EditProfissionalSaudeScreen from '../screens/EditProfissionalSaudeScreen';
-import EspecialidadesScreen, { Especialidade } from '../screens/EspecialidadesScreen';
 import HomeScreen from '../screens/HomeScreen';
-import ProfissionaisSaudeScreen from '../screens/ProfissionaisSaudeScreen';
+
+import CreateEspecialidadeScreen from '../screens/CreateEspecialidadeScreen';
+import EditEspecialidadeScreen from '../screens/EditEspecialidadeScreen';
+import EspecialidadesScreen, { Especialidade } from '../screens/EspecialidadesScreen';
+
+import CreateRecepcionistaScreen from '../screens/CreateRecepcionistaScreen';
+import EditRecepcionistaScreen from '../screens/EditRecepcionistaScreen';
+import RecepcionistasScreen, { Recepcionista } from '../screens/RecepcionistasScreen';
+
+import CreateProfissionalSaudeScreen from '../screens/CreateProfissionalSaudeScreen';
+import EditProfissionalSaudeScreen from '../screens/EditProfissionalSaudeScreen';
+import ProfissionaisSaudeScreen, { Profissional_saude } from '../screens/ProfissionaisSaudeScreen';
+
+import CreatePacienteScreen from '../screens/CreatePacienteScreen';
+import EditPacienteScreen from '../screens/EditPacienteScreen';
+import PacientesScreen, { Paciente } from '../screens/PacientesScreen';
 
 export type DrawerParamList = {
   Home: undefined;
-  Recepcionistas: undefined;
-  CreateRecepcionista: undefined;
-  EditRecepcionista: { recepcionista: Recepcionista };
   Especialidades: undefined;
   CreateEspecialidade: undefined;
   EditEspecialidade: { especialidade: Especialidade };
+  Recepcionistas: undefined;
+  CreateRecepcionista: undefined;
+  EditRecepcionista: { recepcionista: Recepcionista };
   ProfissionaisSaude: undefined;
   CreateProfissionalSaude: undefined;
-  EditProfissionalSaude: { profissional_saude: any };
+  EditProfissionalSaude: { profissional_saude: Profissional_saude };
+  Pacientes: undefined;
+  CreatePaciente: undefined;
+  EditPaciente: { paciente: Paciente };
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -40,13 +50,32 @@ const DrawerNavigator = () => {
         headerTintColor: '#fff',
       }}
     >
-        <Drawer.Screen
+      <Drawer.Screen
         name="Home"
         component={HomeScreen}
         options={{
-          drawerIcon: ({ color, size }) => <Ionicons name="home-outline" size={size} color={color}  />,
+          drawerIcon: ({ color, size }) => <Ionicons name="home-outline" size={size} color={color} />,
           title: 'Início',
         }}
+      />
+
+      <Drawer.Screen
+        name="Especialidades"
+        component={EspecialidadesScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="medkit-outline" size={size} color={color} />,
+          title: 'Especialidades',
+        }}
+      />
+      <Drawer.Screen
+        name="CreateEspecialidade"
+        component={CreateEspecialidadeScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Nova especialidade' }}
+      />
+      <Drawer.Screen
+        name="EditEspecialidade"
+        component={EditEspecialidadeScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Editar especialidade' }}
       />
 
       <Drawer.Screen
@@ -66,24 +95,6 @@ const DrawerNavigator = () => {
         name="EditRecepcionista"
         component={EditRecepcionistaScreen}
         options={{ drawerItemStyle: { display: 'none' }, title: 'Editar recepcionista' }}
-      />
-      <Drawer.Screen
-        name="Especialidades"
-        component={EspecialidadesScreen}
-        options={{
-          drawerIcon: ({ color, size }) => <Ionicons name="medkit-outline" size={size} color={color} />,
-          title: 'Especialidades',
-        }}
-      />
-      <Drawer.Screen
-        name="CreateEspecialidade"
-        component={CreateEspecialidadeScreen}
-        options={{ drawerItemStyle: { display: 'none' }, title: 'Nova especialidade' }}
-      />
-      <Drawer.Screen
-        name="EditEspecialidade"
-        component={EditEspecialidadeScreen}
-        options={{ drawerItemStyle: { display: 'none' }, title: 'Editar especialidade' }}
       />
 
       <Drawer.Screen
@@ -105,8 +116,25 @@ const DrawerNavigator = () => {
         options={{ drawerItemStyle: { display: 'none' }, title: 'Editar Profissional de saude' }}
       />
 
-      
-    </Drawer.Navigator>  
+      <Drawer.Screen
+        name="Pacientes"
+        component={PacientesScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="people-outline" size={size} color={color} />,
+          title: 'Pacientes',
+        }}
+      />
+      <Drawer.Screen
+        name="CreatePaciente"
+        component={CreatePacienteScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Novo paciente' }}
+      />
+      <Drawer.Screen
+        name="EditPaciente"
+        component={EditPacienteScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Editar paciente' }}
+      />
+    </Drawer.Navigator>
   );
 };
 
