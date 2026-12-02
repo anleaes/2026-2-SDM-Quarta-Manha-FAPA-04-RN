@@ -12,7 +12,7 @@ export type Sala = {
   id: number;
   numero: string;
   andar: string;
-  capacidade: string;
+  profissional_saude: string;
   status: string;
 };
 
@@ -55,7 +55,7 @@ const SalasScreen = ({ navigation }: Props) => {
     <View style={styles.card}>
       <Text style={styles.name}>numero:{item.numero}</Text>
       <Text style={styles.description}>andar:{item.andar}</Text>
-      <Text style={styles.description}>capacidade:{item.capacidade}</Text>
+      <Text style={styles.description}>Profissional de saude:{item.profissional_saude}</Text>
       <Text style={styles.description}>status:{item.status}</Text>
       <View style={styles.row}>
         <TouchableOpacity
