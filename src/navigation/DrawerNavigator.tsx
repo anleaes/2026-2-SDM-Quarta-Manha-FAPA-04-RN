@@ -39,6 +39,10 @@ import CreateProntuarioScreen from '../screens/CreateProntuarioScreen';
 import EditProntuarioScreen from '../screens/EditProntuarioScreen';
 import ProntuariosScreen, { Prontuario } from '../screens/ProntuariosScreen';
 
+import CreateHistoricoScreen from '../screens/CreateHistoricoScreen';
+import EditHistoricoScreen from '../screens/EditHistoricoScreen';
+import HistoricosScreen, { Historico } from '../screens/HistoricosScreen';
+
 export type DrawerParamList = {
   Home: undefined;
   Especialidades: undefined;
@@ -68,6 +72,9 @@ export type DrawerParamList = {
   Prontuarios: undefined;
   CreateProntuario: undefined;
   EditProntuario: { prontuario: Prontuario };
+  Historicos: undefined;
+  CreateHistorico: undefined;
+  EditHistorico: { historico: Historico };
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -260,6 +267,24 @@ const DrawerNavigator = () => {
         name="EditProntuario"
         component={EditProntuarioScreen}
         options={{ drawerItemStyle: { display: 'none' }, title: 'Editar prontuário' }}
+      />
+      <Drawer.Screen
+        name="Historicos"
+        component={HistoricosScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="time-outline" size={size} color={color} />,
+          title: 'Históricos',
+        }}
+      />
+      <Drawer.Screen
+        name="CreateHistorico"
+        component={CreateHistoricoScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Novo histórico' }}
+      />
+      <Drawer.Screen
+        name="EditHistorico"
+        component={EditHistoricoScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Editar histórico' }}
       />
     </Drawer.Navigator>
 
