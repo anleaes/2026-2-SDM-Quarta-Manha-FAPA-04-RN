@@ -1,11 +1,14 @@
 import DrawerNavigator from '@/navigation/DrawerNavigator';
-import { NavigationContainer } from '@react-navigation/native';
+import { NavigationContainer, NavigationIndependentTree } from '@react-navigation/native';
 
-const App = () => (
-  <NavigationContainer>
-    <DrawerNavigator />
-  </NavigationContainer>
-);
-
-export default App;
-//registerRootComponent(App);
+export default function App() {
+    return (
+        <NavigationIndependentTree>
+            <NavigationContainer>
+                <DrawerNavigator></DrawerNavigator>
+            </NavigationContainer>
+        </NavigationIndependentTree>
+        
+    
+    )
+}

@@ -1,3 +1,6 @@
+import CreateRecepcionistaScreen from '@/screens/CreateRecepcionistaScreen';
+import EditRecepcionistaScreen from '@/screens/EditRecepcionistaScreen';
+import RecepcionistasScreen, { Recepcionista } from '@/screens/RecepcionistasScreen';
 import { Ionicons } from '@expo/vector-icons';
 import { createDrawerNavigator } from '@react-navigation/drawer';
 import CustomDrawerContent from '../components/CustomDrawerContent';
@@ -5,7 +8,9 @@ import HomeScreen from '../screens/HomeScreen';
 
 export type DrawerParamList = {
   Home: undefined;
- 
+  Recepcionistas: undefined;
+  CreateRecepcionista: undefined;
+  EditRecepcionista: { recepcionista: Recepcionista };
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -30,6 +35,25 @@ const DrawerNavigator = () => {
           drawerIcon: ({ color, size }) => <Ionicons name="home-outline" size={size} color={color}  />,
           title: 'Início',
         }}
+      />
+
+      <Drawer.Screen
+        name="Recepcionistas"
+        component={RecepcionistasScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="id-card-outline" size={size} color={color} />,
+          title: 'Recepcionistas',
+        }}
+      />
+      <Drawer.Screen
+        name="CreateRecepcionista"
+        component={CreateRecepcionistaScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Novo recepcionista' }}
+      />
+      <Drawer.Screen
+        name="EditRecepcionista"
+        component={EditRecepcionistaScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Editar recepcionista' }}
       />
 
     </Drawer.Navigator>  
