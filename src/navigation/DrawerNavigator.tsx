@@ -47,6 +47,10 @@ import CreateExameScreen from '../screens/CreateExameScreen';
 import EditExameScreen from '../screens/EditExameScreen';
 import ExamesScreen, { Exame } from '../screens/ExamesScreen';
 
+import CreateDiagnosticoScreen from '../screens/CreateDiagnosticoScreen';
+import DiagnosticosScreen, { Diagnostico } from '../screens/DiagnosticosScreen';
+import EditDiagnosticoScreen from '../screens/EditDiagnosticoScreen';
+
 export type DrawerParamList = {
   Home: undefined;
   Especialidades: undefined;
@@ -82,6 +86,9 @@ export type DrawerParamList = {
   Exames: undefined;
   CreateExame: undefined;
   EditExame: { exame: Exame };
+  Diagnosticos: undefined;
+  CreateDiagnostico: undefined;
+  EditDiagnostico: { diagnostico: Diagnostico };
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -311,6 +318,24 @@ const DrawerNavigator = () => {
         name="EditExame"
         component={EditExameScreen}
         options={{ drawerItemStyle: { display: 'none' }, title: 'Editar exame' }}
+      />
+      <Drawer.Screen
+        name="Diagnosticos"
+        component={DiagnosticosScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="medkit-outline" size={size} color={color} />,
+          title: 'Diagnósticos',
+        }}
+      />
+      <Drawer.Screen
+        name="CreateDiagnostico"
+        component={CreateDiagnosticoScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Novo diagnóstico' }}
+      />
+      <Drawer.Screen
+        name="EditDiagnostico"
+        component={EditDiagnosticoScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Editar diagnóstico' }}
       />
     </Drawer.Navigator>
 
