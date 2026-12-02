@@ -12,8 +12,9 @@ export type Paciente = {
   id: number;
   nome: string;
   cpf: string;
-  telefone: string;
   data_nascimento: string;
+  telefone: string;
+  endereco: string;
   plano_saude: string;
 };
 
@@ -54,11 +55,12 @@ const PacientesScreen = ({ navigation }: Props) => {
 
   const renderItem = ({ item }: { item: Paciente }) => (
     <View style={styles.card}>
-      <Text style={styles.name}>{item.nome}</Text>
-      <Text style={styles.description}>{item.cpf}</Text>
-      <Text style={styles.description}>{item.telefone}</Text>
-      <Text style={styles.description}>{item.data_nascimento}</Text>
-      <Text style={styles.description}>{item.plano_saude}</Text>
+      <Text style={styles.name}>nome:{item.nome}</Text>
+      <Text style={styles.description}>cpf:{item.cpf}</Text>
+      <Text style={styles.description}>data_nascimento:{item.data_nascimento}</Text>
+      <Text style={styles.description}>telefone:{item.telefone}</Text>
+      <Text style={styles.description}>endereco:{item.endereco}</Text>
+      <Text style={styles.description}>plano_saude:{item.plano_saude}</Text>
       <View style={styles.row}>
         <TouchableOpacity
           style={styles.editButton}

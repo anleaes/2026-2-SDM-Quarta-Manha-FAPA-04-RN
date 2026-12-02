@@ -54,11 +54,11 @@ const ProfissionaisSaudeScreen = ({ navigation }: Props) => {
 
   const renderItem = ({ item }: { item: Profissional_saude }) => (
     <View style={styles.card}>
-      <Text style={styles.name}>{item.nome}</Text>
-      <Text style={styles.description}>{item.registro}</Text>
-      <Text style={styles.description}>{item.especialidade}</Text>
-      <Text style={styles.description}>{item.telefone}</Text>
-      <Text style={styles.description}>{item.email}</Text>
+      <Text style={styles.name}>nome:{item.nome}</Text>
+      <Text style={styles.description}>registro:{item.registro}</Text>
+      <Text style={styles.description}>especialidade:{item.especialidade}</Text>
+      <Text style={styles.description}>telefone:{item.telefone}</Text>
+      <Text style={styles.description}>email:{item.email}</Text>
       <View style={styles.row}>
         <TouchableOpacity
           style={styles.editButton}

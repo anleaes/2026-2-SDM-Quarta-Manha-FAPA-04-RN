@@ -39,6 +39,18 @@ import CreateProntuarioScreen from '../screens/CreateProntuarioScreen';
 import EditProntuarioScreen from '../screens/EditProntuarioScreen';
 import ProntuariosScreen, { Prontuario } from '../screens/ProntuariosScreen';
 
+import CreateHistoricoScreen from '../screens/CreateHistoricoScreen';
+import EditHistoricoScreen from '../screens/EditHistoricoScreen';
+import HistoricosScreen, { Historico } from '../screens/HistoricosScreen';
+
+import CreateExameScreen from '../screens/CreateExameScreen';
+import EditExameScreen from '../screens/EditExameScreen';
+import ExamesScreen, { Exame } from '../screens/ExamesScreen';
+
+import CreateDiagnosticoScreen from '../screens/CreateDiagnosticoScreen';
+import DiagnosticosScreen, { Diagnostico } from '../screens/DiagnosticosScreen';
+import EditDiagnosticoScreen from '../screens/EditDiagnosticoScreen';
+
 export type DrawerParamList = {
   Home: undefined;
   Especialidades: undefined;
@@ -68,6 +80,15 @@ export type DrawerParamList = {
   Prontuarios: undefined;
   CreateProntuario: undefined;
   EditProntuario: { prontuario: Prontuario };
+  Historicos: undefined;
+  CreateHistorico: undefined;
+  EditHistorico: { historico: Historico };
+  Exames: undefined;
+  CreateExame: undefined;
+  EditExame: { exame: Exame };
+  Diagnosticos: undefined;
+  CreateDiagnostico: undefined;
+  EditDiagnostico: { diagnostico: Diagnostico };
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -260,6 +281,61 @@ const DrawerNavigator = () => {
         name="EditProntuario"
         component={EditProntuarioScreen}
         options={{ drawerItemStyle: { display: 'none' }, title: 'Editar prontuário' }}
+      />
+      <Drawer.Screen
+        name="Historicos"
+        component={HistoricosScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="time-outline" size={size} color={color} />,
+          title: 'Históricos',
+        }}
+      />
+      <Drawer.Screen
+        name="CreateHistorico"
+        component={CreateHistoricoScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Novo histórico' }}
+      />
+      <Drawer.Screen
+        name="EditHistorico"
+        component={EditHistoricoScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Editar histórico' }}
+      />
+
+      <Drawer.Screen
+        name="Exames"
+        component={ExamesScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="flask-outline" size={size} color={color} />,
+          title: 'Exames',
+        }}
+      />
+      <Drawer.Screen
+        name="CreateExame"
+        component={CreateExameScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Novo exame' }}
+      />
+      <Drawer.Screen
+        name="EditExame"
+        component={EditExameScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Editar exame' }}
+      />
+      <Drawer.Screen
+        name="Diagnosticos"
+        component={DiagnosticosScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="medkit-outline" size={size} color={color} />,
+          title: 'Diagnósticos',
+        }}
+      />
+      <Drawer.Screen
+        name="CreateDiagnostico"
+        component={CreateDiagnosticoScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Novo diagnóstico' }}
+      />
+      <Drawer.Screen
+        name="EditDiagnostico"
+        component={EditDiagnosticoScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Editar diagnóstico' }}
       />
     </Drawer.Navigator>
 
