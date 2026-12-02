@@ -13,13 +13,8 @@ import {
     View,
 } from 'react-native';
 import { DrawerParamList } from '../navigation/DrawerNavigator';
-import { PLANOS_SAUDE_STORAGE_KEY } from './CreatePacienteScreen';
 import { PACIENTES_STORAGE_KEY, Paciente } from './PacientesScreen';
-
-type PlanoSaudeOption = {
-  id: number;
-  nome: string;
-};
+import { PLANOS_SAUDE_STORAGE_KEY, Plano_saude } from './PlanosSaudeScreen';
 
 type Props = DrawerScreenProps<DrawerParamList, 'EditPaciente'>;
 
@@ -27,25 +22,26 @@ const EditPacienteScreen = ({ route, navigation }: Props) => {
   const { paciente } = route.params;
   const [nome, setNome] = useState(paciente.nome);
   const [cpf, setCpf] = useState(paciente.cpf);
-  const [telefone, setTelefone] = useState(paciente.telefone);
   const [dataNascimento, setDataNascimento] = useState(paciente.data_nascimento);
+  const [telefone, setTelefone] = useState(paciente.telefone);
+  const [endereco, setEndereco] = useState(paciente.endereco);
   const [planoSaude, setPlanoSaude] = useState(paciente.plano_saude);
-  const [planosDisponiveis, setPlanosDisponiveis] = useState<PlanoSaudeOption[]>([]);
+  const [planosDisponiveis, setPlanosDisponiveis] = useState<Plano_saude[]>([]);
   const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     setNome(paciente.nome);
     setCpf(paciente.cpf);
-    setTelefone(paciente.telefone);
     setDataNascimento(paciente.data_nascimento);
+    setTelefone(paciente.telefone);
+    setEndereco(paciente.endereco);
     setPlanoSaude(paciente.plano_saude);
   }, [paciente]);
 
-  const loadPlanosSaude = async () => {
+  const loadPlanos = async () => {
     try {
       const raw = await AsyncStorage.getItem(PLANOS_SAUDE_STORAGE_KEY);
-      const list: PlanoSaudeOption[] = raw ? JSON.parse(raw) : [];
-      setPlanosDisponiveis(list);
+      setPlanosDisponiveis(raw ? JSON.parse(raw) : []);
     } catch (error) {
       console.log('Erro ao carregar planos de saúde:', error);
     }
@@ -53,7 +49,7 @@ const EditPacienteScreen = ({ route, navigation }: Props) => {
 
   useFocusEffect(
     useCallback(() => {
-      loadPlanosSaude();
+      loadPlanos();
     }, [])
   );
 
@@ -68,8 +64,9 @@ const EditPacienteScreen = ({ route, navigation }: Props) => {
               id: paciente.id,
               nome,
               cpf,
-              telefone,
               data_nascimento: dataNascimento,
+              telefone,
+              endereco,
               plano_saude: planoSaude,
             }
           : item
@@ -93,29 +90,33 @@ const EditPacienteScreen = ({ route, navigation }: Props) => {
       <Text style={styles.label}>CPF</Text>
       <TextInput value={cpf} onChangeText={setCpf} style={styles.input} />
 
+      <Text style={styles.label}>Data de nascimento</Text>
+      <TextInput value={dataNascimento} onChangeText={setDataNascimento} style={styles.input} />
+
       <Text style={styles.label}>Telefone</Text>
       <TextInput value={telefone} onChangeText={setTelefone} style={styles.input} />
 
-      <Text style={styles.label}>Data de nascimento</Text>
-      <TextInput value={dataNascimento} onChangeText={setDataNascimento} style={styles.input} />
+      <Text style={styles.label}>Endereço</Text>
+      <TextInput value={endereco} onChangeText={setEndereco} style={styles.input} />
 
       <Text style={styles.label}>Plano de saúde</Text>
       {planosDisponiveis.length === 0 ? (
         <Text style={styles.emptyText}>
-          Nenhum plano de saúde salvo ainda. Cadastre um em Plano de saúde.
+          Nenhum plano de saúde salvo ainda. Cadastre um em Planos de saúde.
         </Text>
       ) : (
         <View style={styles.optionsWrap}>
           {planosDisponiveis.map((item) => {
-            const selected = planoSaude === item.nome;
+            const label = item.nome ?? String(item.id);
+            const selected = planoSaude === label;
             return (
               <TouchableOpacity
                 key={item.id}
                 style={[styles.optionChip, selected && styles.optionChipSelected]}
-                onPress={() => setPlanoSaude(item.nome)}
+                onPress={() => setPlanoSaude(label)}
               >
                 <Text style={[styles.optionText, selected && styles.optionTextSelected]}>
-                  {item.nome}
+                  {label}
                 </Text>
               </TouchableOpacity>
             );

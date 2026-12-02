@@ -11,8 +11,8 @@ type Props = DrawerScreenProps<DrawerParamList, 'Recepcionistas'>;
 export type Recepcionista = {
   id: number;
   nome: string;
-  telefone: string;
   cpf: string;
+  telefone: string;
   turno: string;
 };
 
@@ -53,10 +53,10 @@ const RecepcionistasScreen = ({ navigation }: Props) => {
 
   const renderItem = ({ item }: { item: Recepcionista }) => (
     <View style={styles.card}>
-      <Text style={styles.name}>{item.nome}</Text>
-      <Text style={styles.description}>{item.telefone}</Text>
-      <Text style={styles.description}>{item.cpf}</Text>
-      <Text style={styles.description}>{item.turno}</Text>
+      <Text style={styles.name}>nome:{item.nome}</Text>
+      <Text style={styles.description}>cpf:{item.cpf}</Text>
+      <Text style={styles.description}>telefone:{item.telefone}</Text>
+      <Text style={styles.description}>turno:{item.turno}</Text>
       <View style={styles.row}>
         <TouchableOpacity
           style={styles.editButton}
