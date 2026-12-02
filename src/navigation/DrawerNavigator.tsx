@@ -43,6 +43,10 @@ import CreateHistoricoScreen from '../screens/CreateHistoricoScreen';
 import EditHistoricoScreen from '../screens/EditHistoricoScreen';
 import HistoricosScreen, { Historico } from '../screens/HistoricosScreen';
 
+import CreateExameScreen from '../screens/CreateExameScreen';
+import EditExameScreen from '../screens/EditExameScreen';
+import ExamesScreen, { Exame } from '../screens/ExamesScreen';
+
 export type DrawerParamList = {
   Home: undefined;
   Especialidades: undefined;
@@ -75,6 +79,9 @@ export type DrawerParamList = {
   Historicos: undefined;
   CreateHistorico: undefined;
   EditHistorico: { historico: Historico };
+  Exames: undefined;
+  CreateExame: undefined;
+  EditExame: { exame: Exame };
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -285,6 +292,25 @@ const DrawerNavigator = () => {
         name="EditHistorico"
         component={EditHistoricoScreen}
         options={{ drawerItemStyle: { display: 'none' }, title: 'Editar histórico' }}
+      />
+
+      <Drawer.Screen
+        name="Exames"
+        component={ExamesScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="flask-outline" size={size} color={color} />,
+          title: 'Exames',
+        }}
+      />
+      <Drawer.Screen
+        name="CreateExame"
+        component={CreateExameScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Novo exame' }}
+      />
+      <Drawer.Screen
+        name="EditExame"
+        component={EditExameScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Editar exame' }}
       />
     </Drawer.Navigator>
 
