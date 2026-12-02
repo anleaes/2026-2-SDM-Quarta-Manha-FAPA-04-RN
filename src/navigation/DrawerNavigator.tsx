@@ -19,6 +19,10 @@ import CreatePacienteScreen from '../screens/CreatePacienteScreen';
 import EditPacienteScreen from '../screens/EditPacienteScreen';
 import PacientesScreen, { Paciente } from '../screens/PacientesScreen';
 
+import CreatePlanoSaudeScreen from '../screens/CreatePlanoSaudeScreen';
+import EditPlanoSaudeScreen from '../screens/EditPlanoSaudeScreen';
+import PlanosSaudeScreen from '../screens/PlanosSaudeScreen';
+
 export type DrawerParamList = {
   Home: undefined;
   Especialidades: undefined;
@@ -33,6 +37,9 @@ export type DrawerParamList = {
   Pacientes: undefined;
   CreatePaciente: undefined;
   EditPaciente: { paciente: Paciente };
+  PlanosSaude: undefined;
+  CreatePlanoSaude: undefined;
+  EditPlanoSaude: { plano_saude: any };
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -134,7 +141,28 @@ const DrawerNavigator = () => {
         component={EditPacienteScreen}
         options={{ drawerItemStyle: { display: 'none' }, title: 'Editar paciente' }}
       />
+      <Drawer.Screen
+        name="PlanosSaude"
+        component={PlanosSaudeScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="shield-checkmark-outline" size={size} color={color} />,
+          title: 'Plano de saúde',
+        }}
+      />
+      <Drawer.Screen
+        name="CreatePlanoSaude"
+        component={CreatePlanoSaudeScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Novo Plano de saúde' }}
+      />
+      <Drawer.Screen
+        name="EditPlanoSaude"
+        component={EditPlanoSaudeScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Editar Plano de saúde' }}
+/>
     </Drawer.Navigator>
+
+    
+    
   );
 };
 
