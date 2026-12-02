@@ -27,6 +27,10 @@ import CreateSalaScreen from '../screens/CreateSalaScreen';
 import EditSalaScreen from '../screens/EditSalaScreen';
 import SalasScreen, { Sala } from '../screens/SalasScreen';
 
+import AgendamentosScreen from '../screens/AgendamentosScreen';
+import CreateAgendamentoScreen from '../screens/CreateAgendamentoScreen';
+import EditAgendamentoScreen from '../screens/EditAgendamentoScreen';
+
 export type DrawerParamList = {
   Home: undefined;
   Especialidades: undefined;
@@ -47,6 +51,9 @@ export type DrawerParamList = {
   Salas: undefined;
   CreateSala: undefined;
   EditSala: { sala: Sala };
+  Agendamentos: undefined;
+  CreateAgendamento: undefined;
+  EditAgendamento: { agendamento: any };
 };
 
 const Drawer = createDrawerNavigator<DrawerParamList>();
@@ -185,7 +192,26 @@ const DrawerNavigator = () => {
         component={EditSalaScreen}
         options={{ drawerItemStyle: { display: 'none' }, title: 'Editar sala' }}
       />
+      <Drawer.Screen
+        name="Agendamentos"
+        component={AgendamentosScreen}
+        options={{
+          drawerIcon: ({ color, size }) => <Ionicons name="calendar-outline" size={size} color={color} />,
+          title: 'Agendamentos',
+        }}
+      />
+      <Drawer.Screen
+        name="CreateAgendamento"
+        component={CreateAgendamentoScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Novo agendamento' }}
+      />
+      <Drawer.Screen
+        name="EditAgendamento"
+        component={EditAgendamentoScreen}
+        options={{ drawerItemStyle: { display: 'none' }, title: 'Editar agendamento' }}
+/>
     </Drawer.Navigator>
+
 
     
     
